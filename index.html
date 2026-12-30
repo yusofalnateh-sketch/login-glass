@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login-glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+    --color-brand: #0578b7;
+    --color-sky-blue: #67a8dc;
+    --color-ice: #d9f1fd;
+    --color-royal: #0543ae;
+    --color-navy: #011755;
+    --color-navy-dark: #02112c;
+    --color-error: #ff6b78;
+    --font-poppins: "Poppins", sans-serif; 
+  }
+.glass-card {
+  background: #ffffff1f;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+   backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px); 
+}
+.pass-rules {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+      overflow: hidden;
+       background: rgba(1, 23, 85, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+         backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+           transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
+           }
+.pass-rules.is-open {
+   max-height: 260px;
+    opacity: 1;
+     margin-top: 0.75rem;
+      }
+</style>
+</head>
+
+<body
+  class="relative overflow-x-hidden font-poppins min-h-screen bg-navy-dark bg-cover bg-center bg-fixed flex flex-col justify-between px-4 py-5 md:px-10 md:py-7 text-white"
+  style="background-image: url('bg-img.png');">
+  <span class="font-medium  uppercase relative z-10">D E V M M N D</span>
+  <div
+    class="pointer-events-none fixed -top-16 -left-16 h-56 w-56 md:-top-[42px] md:left-[311px] md:h-[420px] md:w-[420px] rounded-full bg-[#67A8DC]/45 blur-[90px] md:blur-[120px]">
+  </div>
+  <div
+    class="pointer-events-none fixed -bottom-20 -right-16 h-56 w-56 md:top-[733px] md:left-[750px] md:bottom-auto md:right-auto md:h-[380px] md:w-[380px] rounded-full bg-[#0543AE]/60 blur-[90px] md:blur-[120px]">
+  </div>
+
+
+
+
+  <main class="relative z-10 flex items-center justify-center my-6 ">
+
+    <div id="loginCard" class="glass-card w-full max-w-[450px] rounded-[28px] px-6 py-10 md:px-10 md:py-10">
+
+      <div class="w-24 h-24 mx-auto rounded-full  bg-white/15 border border-white/25 overflow-hidden"><img
+          src="user.png" alt=""></div>
+
+
+      <h1 class="text-[28px] font-semibold text-center mt-5 leading-tight">Welcome Back </h1>
+      <p class="text-sm text-ice/80 text-center mt-1.5">Log in continue yo you account </p>
+      <form id="loginForm" class="mt-6 space-y-4">
+        <div><label for="email" class="block text-sm mb-1.5">Email </label>
+          <div id="emailbox "
+            class="flex items-center  gap-3 bg-white/10 border  border-white/20 rounded-[14px] px-4 py-3 "><i
+              class="fa-regular fa-envelope text-sky-blue text-sm"></i><input id="email" type="email"
+              placeholder="you@example.com "
+              class="w-full bg-transparent   outline-none text-sm text-white placeholder:text-white/45"></div>
+          <p id="emailmsg" class="hidden text-xs mt-1.5 leading-snug"> </p>
+        </div>
+
+
+
+        <div><label for="password" class="block text-sm mb-1.5 text-white/95">Password</label>
+
+
+          <div id="passbox" class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-[14px] px-4 py-3">
+
+            <i class="fa-solid fa-lock text-sky-blue text-sm"></i><input id="password" type="password"
+              placeholder="Enter your password"
+              class="w-full bg-transparent outline-none text-sm text-white   placeholder:text-white/45" /><button
+              id="togglePass" type="button" class="text-white/75 hover:text-white cursor-pointer"><i id="eyeIcon"
+                class="fa-regular fa-eye"></i></button>
+          </div>
+          <p id="passmsg" class="hidden text-xs mt-1.5 leading-snug"></p>
+          <div id="passRulesWrap" class="pass-rules rounded-[14px] p-3.5  text-xs space-y-2">
+            <p class="text-ice/85 mb-1">Your password needs: </p>
+            <div id="r-len" class="flex items-center gap-2  text-error"><i
+                class="fa-regular fa-circle-xmark"></i><span>At least 8 characters </span></div>
+
+
+            <div id="r-upper" class="flex items-center gap-2 text-error"><i
+                class="fa-regular fa-circle-xmark"></i><span>One uppercase letter (A-Z)</span></div>
+            <div id="r-lower" class="flex items-center gap-2 text-error"><i
+                class="fa-regular fa-circle-xmark"></i><span>One lowercase letter (a-z)</span></div>
+            <div id="r-num" class="flex items-center gap-2 text-error"><i
+                class="fa-regular fa-circle-xmark"></i><span>One number (0-9)</span></div>
+            <div id="r-spec" class="flex items-center gap-2 text-error"><i
+                class="fa-regular fa-circle-xmark"></i><span>One special character (! @ # $ %)</span></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs pt-1"><label
+            class="relative flex items-center gap-2.5 cursor-pointer select-none text-white/90"><input id="remember"
+              type="checkbox" class="sr-only" /><span id="checkBox"
+              class="w-4 h-4 rounded-[4px] border border-white/45 bg-white/10 flex items-center justify-center transition"><i
+                id="checkIcon" class="fa-solid fa-check text-[10px] text-white "></i></span><span>Remember
+              me</span></label><a href="#" class="text-sky-blue hover:underline font-medium">Forgot password?</a></div>
+        <button id="loginBtn" type="submit" disabled
+          class="w-full py-3.5 rounded-[14px] font-medium text-sm bg-white/18 border border-white/25 text-white/60 cursor-not-allowed transition">Log
+          In <i class="fa-solid fa-arrow-right ml-1.5"></i></button>
+        <p class="text-xs text-center text-ice/80 pt-1">Don't have an account? <a href="#"
+            class="text-sky-blue hover:underline font-medium">Sign up</a></p>
+      </form>
+    </div>
+
+    <div id="successCard" class="glass-card hidden w-full max-w-[420px] rounded-[28px] px-6 py-9 md:px-9 text-center">
+      <div
+        class="w-20 h-20 mx-auto rounded-full bg-gradient-to-b from-sky-blue to-royal flex items-center justify-center text-3xl text-white border-none border-white/20">
+        <i class="fa-solid fa-check "></i>
+      </div>
+      <h2 id="successTitle" class="text-2xl font-semibold mt-5">Welcome back, Ahmad!</h2>
+      <p class="text-sm text-ice/80 mt-1.5">You logged in successfully.</p>
+      <div
+        class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs md:text-sm text-ice">
+        <i class="fa-regular fa-envelope text-sky-blue"></i><span id="savedEmail"></span>
+
+      </div>
+
+      <div class="mt-6"><button id="continueBtn" type="button"
+          class="w-full py-3.5 rounded-[14px] font-medium text-sm bg-gradient-to-r from-brand to-royal hover:opacity-95 text-white cursor-pointer transition">Continue
+          <i class="fa-solid fa-arrow-right ml-1.5"></i></button></div>
+    </div>
+  </main>
+  <footer class="text-[11px] md:text-xs text-ice/70 text-center">&copy; 2026 DEVMMND · Frontend Training</footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
